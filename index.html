@@ -88,11 +88,18 @@
     object-fit: cover;
     z-index: 0;
 }
-        .hero::before {
+
+.hero::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.40);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
 }
         
 
@@ -314,7 +321,11 @@
 
     <!-- HERO -->
 
-    <section class="hero" id="home">
+   <section class="hero" id="home">
+
+    <video class="hero-video" autoplay muted loop playsinline>
+        <source src="wedding-hero.mp4" type="video/mp4">
+    </video>
 
     <div class="hero-content">
 
@@ -322,21 +333,19 @@
             WEDDING FILM STUDIO
         </div>
 
-      <h1>ETERNAL &amp; ETHEREAL</h1>
+        <h1>ETERNAL &amp; ETHEREAL</h1>
 
         <p class="tagline">
-           Every love story deserves to live forever.
+            Every love story deserves to live forever.
         </p>
 
         <a href="#portfolio" class="button">
-   EXPLORE OUR FILMS
-</a>
+            EXPLORE OUR FILMS
         </a>
 
     </div>
 
 </section>
-
 
     <!-- GALLERY -->
 
