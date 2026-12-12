@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Player Gallery | FullTimeVisuals</title>
+<title>Wedding Film | ETERNAL & ETHEREAL</title>
 
     <style>
 
@@ -21,10 +21,10 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #050505;
-            color: white;
-        }
+    font-family: Arial, Helvetica, sans-serif;
+    background: #050505;
+    color: #ffffff;
+}
 
         /* NAVIGATION */
 
@@ -135,7 +135,32 @@
             }
 
         }
+/* WEDDING FILM PLAYER */
 
+.film-section {
+    padding: 20px 7% 100px;
+}
+
+.film-video-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    background: #000;
+    overflow: hidden;
+}
+
+.film-video-container video {
+    width: 100%;
+    display: block;
+    max-height: 75vh;
+    background: #000;
+}
+
+@media (max-width: 700px) {
+    .film-section {
+        padding: 10px 5% 70px;
+    }
+}
     </style>
 
 </head>
@@ -146,12 +171,11 @@
 
     <nav class="navbar">
 
-        <div class="logo">
-            FullTimeVisuals
-        </div>
-
-        <a href="index.html#gallery" class="back">
-            ← Back to Players
+       <div class="logo">
+    ETERNAL <span>&amp;</span> ETHEREAL
+</div>
+        <a href="index.html#portfolio" class="back">
+           ← Back to Featured Films
         </a>
 
     </nav>
@@ -160,11 +184,11 @@
     <!-- GALLERY HEADER -->
 
     <section class="gallery-header">
-
-        <div class="small-title">
-            FullTimeVisuals
-        </div>
-
+        
+<div class="small-title">
+    ETERNAL &amp; ETHEREAL
+</div>
+       
         <h1 id="playerTitle">
             PLAYER GALLERY
         </h1>
@@ -176,23 +200,51 @@
     </section>
 
 
-    <!-- PHOTO GALLERY -->
+    <!-- WEDDING FILM PLAYER -->
 
-    <div class="gallery" id="gallery">
+<section class="film-section">
 
-        <!-- Photos will go here -->
-
+    <div class="film-video-container">
+        <video id="weddingFilm" controls playsinline>
+            Your browser does not support video.
+        </video>
     </div>
+
+</section>
 
 
     <script>
 
-        const params = new URLSearchParams(window.location.search);
+     const params = new URLSearchParams(window.location.search);
 
-        const playerNumber = params.get("player") || "1";
+const filmNumber = params.get("film") || "1";
 
-        document.getElementById("playerTitle").textContent =
-            "PLAYER " + playerNumber + " GALLERY";
+const films = {
+    "1": {
+        title: "A Love to Remember",
+        description: "A beautiful celebration of two hearts becoming one.",
+        video: "film-one.mp4"
+    },
+
+    "2": {
+        title: "Forever Begins",
+        description: "A timeless story of love, family, and forever.",
+        video: "film-two.mp4"
+    },
+
+    "3": {
+        title: "In Every Lifetime",
+        description: "A wedding day filled with unforgettable moments.",
+        video: "film-three.mp4"
+    }
+};
+
+const film = films[filmNumber] || films["1"];
+
+document.getElementById("playerTitle").textContent = film.title;
+document.querySelector(".description").textContent = film.description;
+
+document.getElementById("weddingFilm").src = film.video;
 
     </script>
 
