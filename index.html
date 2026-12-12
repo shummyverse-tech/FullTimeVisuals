@@ -195,12 +195,40 @@ letter-spacing: 2px;
     cursor: pointer;
 }
 
+
 .film-image {
     width: 100%;
     aspect-ratio: 16 / 10;
     background-size: cover;
     background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
     transition: transform 0.5s ease;
+}
+
+.play-icon {
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 17px;
+    padding-left: 4px;
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(5px);
+    transition: 0.3s ease;
+}
+
+.film-card:hover .play-icon {
+    background: #ffffff;
+    color: #171313;
+    transform: scale(1.1);
 }
 
 .film-card:hover .film-image {
@@ -358,6 +386,56 @@ letter-spacing: 2px;
     opacity: 0;
     animation: fadeUp 2s ease 1.2s forwards;
 }
+        
+.film-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.94);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.film-modal.active {
+    display: flex;
+}
+
+.film-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.film-modal-content video {
+    width: 100%;
+    max-height: 80vh;
+    display: block;
+    background: #000;
+}
+
+.film-close {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .film-modal {
+        padding: 15px;
+    }
+
+    .film-close {
+        top: -40px;
+    }
+}
+
 </style>
 </head>
     <body>
@@ -421,31 +499,38 @@ letter-spacing: 2px;
         A glimpse into the stories we've had the honor of capturing.
     </p>
 
-    <div class="gallery">
+ 
+<div class="gallery">
 
-        <div class="film-card">
-            <div class="film-image film-one"></div>
-            <div class="film-info">
-                <h3>A Love to Remember</h3>
-                <p>Wedding Film · 2026</p>
-            </div>
+    <div class="film-card" onclick="openFilm('film1')">
+        <div class="film-image film-one">
+            <span class="play-icon">▶</span>
         </div>
+        <div class="film-info">
+            <h3>A Love to Remember</h3>
+            <p>Wedding Film · 2026</p>
+        </div>
+    </div>
 
-        <div class="film-card">
-            <div class="film-image film-two"></div>
-            <div class="film-info">
-                <h3>Forever Begins</h3>
-                <p>Wedding Film · 2026</p>
-            </div>
+    <div class="film-card" onclick="openFilm('film2')">
+        <div class="film-image film-two">
+            <span class="play-icon">▶</span>
         </div>
+        <div class="film-info">
+            <h3>Forever Begins</h3>
+            <p>Wedding Film · 2026</p>
+        </div>
+    </div>
 
-        <div class="film-card">
-            <div class="film-image film-three"></div>
-            <div class="film-info">
-                <h3>In Every Lifetime</h3>
-                <p>Wedding Film · 2026</p>
-            </div>
+    <div class="film-card" onclick="openFilm('film3')">
+        <div class="film-image film-three">
+            <span class="play-icon">▶</span>
         </div>
+        <div class="film-info">
+            <h3>In Every Lifetime</h3>
+            <p>Wedding Film · 2026</p>
+        </div>
+    </div>
 
     </div>
 
@@ -496,6 +581,42 @@ letter-spacing: 2px;
         © 2026 FullTimeVisuals. All rights reserved.
     </footer>
 
+<div class="film-modal" id="filmModal">
+    <div class="film-modal-content">
+        <button class="film-close" onclick="closeFilm()">×</button>
+
+        <video id="filmPlayer" controls playsinline>
+            Your browser does not support video.
+        </video>
+    </div>
+</div>
+<script>
+const filmVideos = {
+    film1: "film-one.mp4",
+    film2: "film-two.mp4",
+    film3: "film-three.mp4"
+};
+
+function openFilm(film) {
+    const modal = document.getElementById("filmModal");
+    const player = document.getElementById("filmPlayer");
+
+    player.src = filmVideos[film];
+    modal.classList.add("active");
+    player.play();
+}
+
+function closeFilm() {
+    const modal = document.getElementById("filmModal");
+    const player = document.getElementById("filmPlayer");
+
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+
+    modal.classList.remove("active");
+}
+</script>
 </body>
 
 </html>
