@@ -42,6 +42,8 @@ backdrop-filter: none;
 -webkit-backdrop-filter: none;
 border-bottom: none;
     z-index: 1000;
+    opacity: 1;
+transition: opacity 0.5s ease;
 }
      .logo {
     font-size: 18px;
@@ -529,7 +531,26 @@ letter-spacing: 2px;
    <footer>
     © 2026 ETERNAL &amp; ETHEREAL. All rights reserved.
 </footer>
+<script>
 
+window.addEventListener("scroll", function() {
+
+    const navbar = document.querySelector(".navbar");
+    const hero = document.querySelector(".hero");
+
+    const heroBottom = hero.offsetTop + hero.offsetHeight;
+
+    if (window.scrollY > heroBottom - 100) {
+        navbar.style.opacity = "0";
+        navbar.style.pointerEvents = "none";
+    } else {
+        navbar.style.opacity = "1";
+        navbar.style.pointerEvents = "auto";
+    }
+
+});
+
+</script>
 </body>
 
 </html>
