@@ -45,13 +45,17 @@ border-bottom: none;
     opacity: 1;
 transition: opacity 0.5s ease;
 }
-     .logo {
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    white-space: nowrap;
+.logo {
+    display: flex;
+    align-items: center;
     flex-shrink: 0;
+}
+
+.logo img {
+    height: 65px;
+    width: auto;
+    display: block;
+    object-fit: contain;
 }
 .nav-links {
     display: flex;
@@ -344,6 +348,9 @@ letter-spacing: 2px;
             .hero h1 {
                 letter-spacing: -3px;
             }
+            .logo img {
+    height: 45px;
+}
           .navbar {
     height: 75px;
     padding: 0 3%;
@@ -442,8 +449,8 @@ letter-spacing: 2px;
  <nav class="navbar">
 
     <div class="logo">
-        ETERNAL <span>&amp;</span> ETHEREAL
-    </div>
+    <img src="logo-white.png" alt="Eternal & Ethereal">
+</div>
 
         <div class="nav-links">
             <a href="#home">Home</a>
