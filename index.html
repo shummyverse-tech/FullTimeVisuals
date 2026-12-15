@@ -172,12 +172,108 @@ transition: opacity 0.5s ease;
 
         /* GALLERY */
 
-        .gallery-section {
-    padding: 120px 7%;
+
+.gallery-section {
+    padding: 0;
     background: #090909;
     color: #ffffff;
 }
 
+.films-heading {
+    background: #090909;
+    color: #ffffff;
+    text-align: center;
+    padding: 90px 7% 60px;
+}
+
+.films-heading h2 {
+    font-family: 'Italiana', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.films-heading p {
+    color: #aaaaaa;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+.films-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+}
+
+.films-dark {
+    background: #090909;
+    padding: 65px 9%;
+    color: #ffffff;
+}
+
+.films-light {
+    background: #F3EEE8;
+    padding: 65px 9%;
+    color: #211B1A;
+}
+
+.films-dark .film-card,
+.films-light .film-card {
+    margin-bottom: 55px;
+    cursor: pointer;
+}
+
+.films-light .film-info h3 {
+    color: #211B1A;
+}
+
+.films-light .film-info p {
+    color: #8A7772;
+}
+
+.more-films {
+    background: #090909;
+    text-align: center;
+    padding: 35px 20px 75px;
+}
+
+.more-films-button {
+    display: inline-block;
+    padding: 14px 38px;
+    border: 1px solid #C9A5AD;
+    color: #F3EEE8;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+}
+
+.more-films-button:hover {
+    background: #C9A5AD;
+    color: #090909;
+}
+
+@media (max-width: 700px) {
+    .films-split {
+        grid-template-columns: 1fr;
+    }
+
+    .films-dark,
+    .films-light {
+        padding: 45px 7%;
+    }
+
+    .films-heading {
+        padding: 75px 7% 45px;
+    }
+
+    .more-films {
+        padding-bottom: 55px;
+    }
+}
+
+        
         .section-title {
     font-family: 'Italiana', serif;
     font-size: clamp(2.4rem, 5vw, 4.2rem);
@@ -256,7 +352,10 @@ transition: opacity 0.5s ease;
 .film-three {
     background: #282321;
 }
-
+        
+.film-four {
+    background: #302725;
+}
 .film-info {
     padding-top: 18px;
 }
@@ -507,52 +606,72 @@ transition: opacity 0.5s ease;
     </p>
 
 </section>
-    <!-- GALLERY -->
 
-   
+<!-- FEATURED FILMS -->
+
 <section class="gallery-section" id="portfolio">
 
-    <h2 class="section-title">
-        Featured Films
-    </h2>
-
-    <p class="section-description">
-        A glimpse into the stories we've had the honor of capturing.
-    </p>
-
- 
-<div class="gallery">
-
-    <div class="film-card" onclick="window.location.href='player.html?film=1'">
-    <div class="film-image film-one">
-        <span class="play-icon">▶</span>
+    <div class="films-heading">
+        <h2>Featured Films</h2>
+        <p>A glimpse into the stories we've had the honor of capturing.</p>
     </div>
-    <div class="film-info">
-        <h3>A Love to Remember</h3>
-        <p>Wedding Film · 2026</p>
-    </div>
-</div>
 
-   <div class="film-card" onclick="window.location.href='player.html?film=2'">
-    <div class="film-image film-two">
-        <span class="play-icon">▶</span>
-    </div>
-    <div class="film-info">
-        <h3>Forever Begins</h3>
-        <p>Wedding Film · 2026</p>
-    </div>
-</div>
+    <div class="films-split">
 
-    <div class="film-card" onclick="window.location.href='player.html?film=3'">
-    <div class="film-image film-three">
-        <span class="play-icon">▶</span>
-    </div>
-    <div class="film-info">
-        <h3>In Every Lifetime</h3>
-        <p>Wedding Film · 2026</p>
-    </div>
-</div>
+        <!-- DARK SIDE -->
+        <div class="films-dark">
 
+            <div class="film-card" onclick="window.location.href='player.html?film=1'">
+                <div class="film-image film-one">
+                    <span class="play-icon">▶</span>
+                </div>
+                <div class="film-info">
+                    <h3>A Love to Remember</h3>
+                    <p>Wedding Film · 2026</p>
+                </div>
+            </div>
+
+            <div class="film-card" onclick="window.location.href='player.html?film=2'">
+                <div class="film-image film-two">
+                    <span class="play-icon">▶</span>
+                </div>
+                <div class="film-info">
+                    <h3>Forever Begins</h3>
+                    <p>Wedding Film · 2026</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LIGHT SIDE -->
+        <div class="films-light">
+
+            <div class="film-card" onclick="window.location.href='player.html?film=3'">
+                <div class="film-image film-three">
+                    <span class="play-icon">▶</span>
+                </div>
+                <div class="film-info">
+                    <h3>In Every Lifetime</h3>
+                    <p>Wedding Film · 2026</p>
+                </div>
+            </div>
+
+            <div class="film-card" onclick="window.location.href='player.html?film=4'">
+                <div class="film-image film-four">
+                    <span class="play-icon">▶</span>
+                </div>
+                <div class="film-info">
+                    <h3>A Day to Cherish</h3>
+                    <p>Wedding Film · 2026</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="more-films">
+        <a href="films.html" class="more-films-button">MORE FILMS</a>
     </div>
 
 </section>
