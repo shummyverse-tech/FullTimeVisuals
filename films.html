@@ -1,1 +1,203 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Wedding Films | ETERNAL & ETHEREAL</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #090909;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+.navbar {
+    width: 100%;
+    padding: 28px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    font-family: 'Italiana', serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #C9A5AD;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #C9A5AD;
+}
+
+.films-header {
+    text-align: center;
+    padding: 120px 7% 100px;
+    background: #090909;
+}
+
+.films-header p {
+    color: #C9A5AD;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 28px;
+}
+
+.films-header h1 {
+    font-family: 'Italiana', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.films-header span {
+    color: #aaaaaa;
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}      
+      .films-collection {
+    padding: 40px 7% 120px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 70px 35px;
+}
+
+.collection-card {
+    cursor: pointer;
+}
+
+.collection-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+}
+
+.collection-card:hover .collection-image {
+    transform: scale(1.02);
+}
+
+.collection-info {
+    padding-top: 20px;
+}
+
+.collection-info h2 {
+    font-family: 'Italiana', serif;
+    font-size: 27px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.collection-info p {
+    color: #C9A5AD;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            ETERNAL <span>&amp;</span> ETHEREAL
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="index.html#portfolio">FEATURED FILMS</a>
+            <a href="index.html#about">ABOUT</a>
+            <a href="index.html#contact">CONTACT</a>
+        </div>
+    </nav>
+
+    <!-- PAGE CONTENT -->
+
+    <section class="films-header">
+
+        <p>THE ART OF REMEMBERING</p>
+
+        <h1>Our Wedding Films</h1>
+
+        <span>
+            Every love story deserves to live forever.
+        </span>
+
+    </section>
+
+   <main class="films-collection">
+
+    <div class="collection-card" onclick="window.location.href='player.html?film=1'">
+        <div class="collection-image" style="background-image: url('film-thumb-1.jpg');"></div>
+        <div class="collection-info">
+            <h2>A Love to Remember</h2>
+            <p>Wedding Film · 2026</p>
+        </div>
+    </div>
+
+    <div class="collection-card" onclick="window.location.href='player.html?film=2'">
+        <div class="collection-image" style="background-image: url('film-thumb-2.jpg');"></div>
+        <div class="collection-info">
+            <h2>Forever Begins</h2>
+            <p>Wedding Film · 2026</p>
+        </div>
+    </div>
+
+    <div class="collection-card" onclick="window.location.href='player.html?film=3'">
+        <div class="collection-image" style="background-image: url('film-thumb-3.jpg');"></div>
+        <div class="collection-info">
+            <h2>In Every Lifetime</h2>
+            <p>Wedding Film · 2026</p>
+        </div>
+    </div>
+
+    <div class="collection-card" onclick="window.location.href='player.html?film=4'">
+        <div class="collection-image" style="background-image: url('film-thumb-4.jpg');"></div>
+        <div class="collection-info">
+            <h2>A Day to Cherish</h2>
+            <p>Wedding Film · 2026</p>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>
